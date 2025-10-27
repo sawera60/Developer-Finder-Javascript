@@ -1,0 +1,277 @@
+:root {
+            /* Define color variables for easy theming (Dark Mode) */
+            --bg-color: #141d2f;
+            --container-bg: #1e2a47;
+            --text-color: #ffffff;
+            --secondary-text-color: #92a4c3;
+            --search-bg: #1e2a47;
+            --accent-color: #0079ff;
+            --stat-bg: #141d2f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        html,
+        body {
+            width: 100%;
+            /* Removed min-height: 100vh to allow content to shrink on small screens */
+            background-color: var(--bg-color);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 10px; /* Reduced overall padding */
+        }
+
+        .container {
+            width: 95%; /* Slightly wider container on small screens */
+            max-width: 600px; /* Reduced max-width for compact feel */
+            margin-top: 20px; /* Reduced top margin */
+            background-color: var(--container-bg);
+            padding: 15px; /* Reduced internal padding */
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Reduced gap between sections */
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 5px; /* Reduced margin */
+            font-size: 24px;
+        }
+
+        /* Search Header */
+        .header {
+            display: flex;
+            align-items: center;
+            background-color: var(--search-bg);
+            padding: 8px 10px; /* Reduced padding */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .header .fa-magnifying-glass {
+            color: var(--accent-color);
+            font-size: 18px;
+            margin-right: 10px; /* Reduced margin */
+        }
+
+        .input {
+            flex-grow: 1;
+            border: none;
+            background: none;
+            color: var(--text-color);
+            font-size: 14px;
+            padding: 5px 0;
+        }
+
+        .input::placeholder {
+            color: var(--secondary-text-color);
+        }
+
+        .input:focus {
+            outline: none;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 15px; /* Reduced padding */
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #2b84f3;
+        }
+
+        /* User Info Layout (Grid for responsiveness) */
+        .user-info-container {
+            display: grid;
+            grid-template-areas:
+                "img name date"
+                "img user ."
+                "bio bio bio"
+                "stats stats stats";
+            grid-template-columns: 70px 1fr 1fr; /* Smaller avatar column */
+            gap: 10px 15px; /* Reduced gap */
+            padding: 5px; /* Reduced padding */
+        }
+
+        .img {
+            grid-area: img;
+            width: 100%;
+            max-width: 70px; /* Smaller avatar size */
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .fullname {
+            grid-area: name;
+            font-size: 18px; /* Smaller font size */
+        }
+
+        .user {
+            grid-area: user;
+            color: var(--accent-color);
+            font-size: 13px;
+        }
+
+        .joined-date {
+            grid-area: date;
+            font-size: 13px;
+            color: var(--secondary-text-color);
+            text-align: right;
+        }
+
+        .bio {
+            grid-area: bio;
+            color: var(--secondary-text-color);
+            line-height: 1.4;
+            font-size: 14px;
+        }
+
+        /* Follow Info (Stats Block) */
+        .follow-info {
+            grid-area: stats;
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--stat-bg);
+            padding: 10px; /* Reduced padding */
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .follow-info p:first-child {
+            font-size: 11px; /* Smaller font size */
+            color: var(--secondary-text-color);
+            margin-bottom: 3px; /* Reduced margin */
+        }
+
+        .follow-info p:last-child {
+            font-size: 16px; /* Smaller font size */
+            font-weight: bold;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px; /* Reduced gap */
+            padding: 5px; /* Reduced padding */
+        }
+
+        .social-links p {
+            display: flex;
+            align-items: center;
+            font-size: 13px; /* Smaller font size */
+            color: var(--secondary-text-color);
+        }
+
+        .social-links a {
+            color: var(--secondary-text-color);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-links i {
+            margin-right: 5px; /* Reduced margin */
+            font-size: 14px;
+            width: 18px; /* Slightly smaller icon width */
+        }
+
+        /* Repository Section - Compact Changes */
+        .popular-recent-repo {
+            display: flex;
+            flex-direction: row; /* Changed to row for compact desktop/tablet view */
+            flex-wrap: wrap; /* Allows sections to wrap on smaller screens */
+            gap: 15px; /* Reduced gap */
+            padding: 5px; /* Reduced padding */
+        }
+
+        .popular-repo,
+        .recent-repo {
+            width: 100%; /* Default to full width on mobile/desktop */
+            /* Added min-width so they can sit side-by-side on wider screens */
+            flex: 1 1 45%; 
+        }
+
+        .popular-repo h3,
+        .recent-repo h3 {
+            font-size: 16px; /* Smaller heading */
+            border-bottom: 1px solid var(--secondary-text-color);
+            padding-bottom: 3px;
+            margin-bottom: 10px;
+        }
+
+        .popular-repo-details,
+        .recent-repo-details {
+            display: flex;
+            flex-direction: column; /* Changed to column for simple list view */
+            gap: 8px; /* Reduced gap between repo cards */
+        }
+
+        .popular-repo-card,
+        .recent-repo-card {
+            background-color: var(--stat-bg);
+            padding: 8px 10px; /* Reduced padding */
+            border-radius: 6px;
+            gap: 3px; /* Reduced gap inside card */
+        }
+
+        .popular-repo-card a,
+        .recent-repo-card a {
+            font-size: 14px;
+        }
+
+        .popular-repo-card p,
+        .recent-repo-card p {
+            font-size: 11px; /* Smaller font size for details */
+        }
+
+        /* Responsive Adjustments (Mobile View) */
+        @media (max-width: 500px) {
+            .popular-recent-repo {
+                flex-direction: column; /* Stack repos vertically on smaller phones */
+                gap: 15px;
+            }
+            .popular-repo,
+            .recent-repo {
+                flex: 1 1 100%;
+            }
+            
+            .user-info-container {
+                grid-template-areas:
+                    "img name"
+                    "img user"
+                    "date date"
+                    "bio bio"
+                    "stats stats";
+                grid-template-columns: 70px 1fr;
+            }
+
+            .joined-date {
+                text-align: left;
+            }
+
+            .social-links {
+                grid-template-columns: 1fr; /* Stack social links vertically on small phones */
+            }
+        }
